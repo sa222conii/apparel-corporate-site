@@ -1,0 +1,779 @@
+/* ===================================
+   CSS Variables & Reset
+   =================================== */
+:root {
+    /* Colors */
+    --color-black: #000000;
+    --color-dark-gray: #1a1a1a;
+    --color-charcoal: #2d2d2d;
+    --color-white: #ffffff;
+    --color-light-gray: #f5f5f5;
+    --color-medium-gray: #666666;
+
+    /* Typography */
+    --font-primary: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+    --font-accent: 'Syne', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    --spacing-xxl: 8rem;
+
+    /* Transitions */
+    --transition-fast: 0.3s ease;
+    --transition-medium: 0.6s ease;
+    --transition-slow: 1s ease;
+
+    /* Layout */
+    --container-max-width: 1200px;
+    --section-padding: 8rem 2rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-black);
+    color: var(--color-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition-fast);
+}
+
+ul {
+    list-style: none;
+}
+
+/* ===================================
+   Logo Animation Overlay
+   =================================== */
+.logo-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #333333;
+    /* Matched to logo image background */
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease;
+}
+
+.logo-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.logo-animation-container {
+    width: 500px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.logo-animation-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.logo-part-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/logo-full.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+}
+
+/* 
+   Clip-paths to isolate parts of the "W" logo 
+   Assuming the W takes top 75% and text takes bottom 25%
+   W is split into 4 rough vertical sections
+*/
+
+/* Part 1: Left Vertical */
+.logo-img-1 {
+    clip-path: polygon(0 0, 30% 0, 30% 75%, 0 75%);
+    animation: slideInFromLeft 0.8s ease forwards;
+    animation-delay: 0.3s;
+}
+
+/* Part 2: Left Diagonal */
+.logo-img-2 {
+    clip-path: polygon(30% 0, 50% 0, 50% 75%, 30% 75%);
+    animation: slideInFromTop 0.8s ease forwards;
+    animation-delay: 0.6s;
+}
+
+/* Part 3: Right Diagonal */
+.logo-img-3 {
+    clip-path: polygon(50% 0, 70% 0, 70% 75%, 50% 75%);
+    animation: slideInFromTop 0.8s ease forwards;
+    animation-delay: 0.9s;
+}
+
+/* Part 4: Right Vertical */
+.logo-img-4 {
+    clip-path: polygon(70% 0, 100% 0, 100% 75%, 70% 75%);
+    animation: slideInFromRight 0.8s ease forwards;
+    animation-delay: 1.2s;
+}
+
+/* Part 5: Text matches bottom area */
+.logo-img-5 {
+    clip-path: polygon(0 75%, 100% 75%, 100% 100%, 0 100%);
+    animation: fadeInFromBottom 0.8s ease forwards;
+    animation-delay: 1.5s;
+}
+
+/* ===================================
+   Navigation
+   =================================== */
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    padding: 1.5rem 0;
+    transition: var(--transition-fast);
+}
+
+.nav-container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-text {
+    font-family: var(--font-accent);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.logo-image {
+    height: 30px;
+    width: auto;
+    display: block;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-menu a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    position: relative;
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-white);
+    transition: width var(--transition-fast);
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+.nav-recruit {
+    padding: 0.5rem 1.5rem;
+    border: 1px solid var(--color-white);
+    border-radius: 2px;
+}
+
+.nav-recruit:hover {
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background-color: var(--color-white);
+    transition: var(--transition-fast);
+}
+
+/* ===================================
+   Hero Section
+   =================================== */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(30%);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+}
+
+.hero-text {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    width: 90%;
+    max-width: 1100px;
+    padding: 0 2rem;
+}
+
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    margin: 0;
+}
+
+.title-main {
+    display: block;
+    font-family: var(--font-accent);
+    font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.title-sub {
+    display: block;
+    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+    line-height: 1.5;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 50px;
+    background-color: var(--color-white);
+    animation: scrollLine 2s infinite;
+}
+
+/* ===================================
+   Common Section Styles
+   =================================== */
+.section-padding {
+    padding: var(--section-padding);
+}
+
+.container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section-header {
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+}
+
+.section-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.title-ja {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.title-en {
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+/* ===================================
+   Vision Section
+   =================================== */
+.vision-section {
+    background-color: var(--color-dark-gray);
+}
+
+.vision-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.vision-text-ja {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-weight: 400;
+    line-height: 2;
+    margin-bottom: var(--spacing-md);
+    letter-spacing: 0.05em;
+}
+
+.vision-text-en {
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    font-weight: 300;
+    line-height: 1.8;
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+}
+
+/* ===================================
+   Brands Section
+   =================================== */
+.brands-section {
+    background-color: var(--color-black);
+}
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.brand-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    aspect-ratio: 4/5;
+}
+
+.brand-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.brand-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.brand-card:hover .brand-image-wrapper img {
+    transform: scale(1.1);
+}
+
+.brand-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.8));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    transition: background var(--transition-fast);
+}
+
+.brand-card:hover .brand-overlay {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.9));
+}
+
+.brand-name {
+    font-family: var(--font-accent);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.5;
+}
+
+.brand-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.8;
+}
+
+.brand-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.brand-link {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-white);
+    border-radius: 2px;
+    transition: var(--transition-fast);
+}
+
+.brand-link:hover {
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+
+.coming-soon {
+    background-color: var(--color-charcoal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===================================
+   Business Section
+   =================================== */
+.business-section {
+    background-color: var(--color-dark-gray);
+}
+
+.business-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.business-item {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background-color: var(--color-charcoal);
+    border-radius: 4px;
+    transition: transform var(--transition-fast);
+}
+
+.business-item:hover {
+    transform: translateY(-10px);
+}
+
+.business-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--spacing-md);
+    color: var(--color-white);
+}
+
+.business-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.business-title-ja {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 0.05em;
+}
+
+.business-title-en {
+    font-size: 0.9rem;
+    font-weight: 300;
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+}
+
+/* ===================================
+   Group Companies Section
+   =================================== */
+.group-section {
+    background-color: var(--color-black);
+}
+
+.group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.group-card {
+    padding: var(--spacing-lg);
+    background-color: var(--color-dark-gray);
+    border: 1px solid var(--color-charcoal);
+    border-radius: 4px;
+    text-align: center;
+    transition: var(--transition-fast);
+}
+
+.group-card:hover {
+    border-color: var(--color-white);
+    transform: translateY(-5px);
+}
+
+.group-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+}
+
+.group-card p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* ===================================
+   Company Section
+   =================================== */
+.company-section {
+    background-color: var(--color-dark-gray);
+}
+
+.company-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+}
+
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.info-table tr {
+    border-bottom: 1px solid var(--color-charcoal);
+}
+
+.info-table th,
+.info-table td {
+    padding: var(--spacing-md) 0;
+    text-align: left;
+}
+
+.info-table th {
+    font-weight: 600;
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.th-en {
+    font-size: 0.8rem;
+    font-weight: 300;
+    opacity: 0.6;
+    letter-spacing: 0.05em;
+}
+
+.info-table td {
+    line-height: 1.8;
+}
+
+.company-map {
+    background-color: var(--color-charcoal);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    opacity: 0.3;
+}
+
+/* ===================================
+   Contact Section
+   =================================== */
+.contact-section {
+    background-color: var(--color-black);
+}
+
+.contact-content {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+}
+
+.contact-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.btn-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    border: 2px solid var(--color-white);
+    border-radius: 4px;
+    transition: var(--transition-fast);
+}
+
+.btn-contact svg {
+    width: 24px;
+    height: 24px;
+    transition: transform var(--transition-fast);
+}
+
+.btn-contact:hover {
+    background-color: var(--color-white);
+    color: var(--color-black);
+}
+
+.btn-contact:hover svg {
+    transform: translateX(5px);
+}
+
+/* ===================================
+   Footer
+   =================================== */
+.main-footer {
+    background-color: var(--color-dark-gray);
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--color-charcoal);
+}
+
+.footer-logo span {
+    font-family: var(--font-accent);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.footer-logo-image {
+    height: 30px;
+    width: auto;
+    display: block;
+}
+
+.footer-nav {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.footer-nav a {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
+}
+
+.footer-nav a:hover {
+    opacity: 1;
+}
+
+.footer-bottom {
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 0.8rem;
+    opacity: 0.5;
+}

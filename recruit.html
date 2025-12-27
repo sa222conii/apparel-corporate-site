@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="株式会社f plus 採用情報 - ディレクター、デザイナー、生産管理、PR職を募集中">
+    <title>採用情報 | 株式会社f plus</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        /* Recruit-specific styles */
+        .recruit-hero {
+            position: relative;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            overflow: hidden;
+        }
+
+        .recruit-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="none" stroke="%23ffffff" stroke-width="0.5" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .recruit-hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .recruit-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .recruit-hero p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            opacity: 0.8;
+            letter-spacing: 0.1em;
+        }
+
+        .positions-section {
+            background-color: var(--color-black);
+        }
+
+        .positions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .position-card {
+            background-color: var(--color-dark-gray);
+            padding: var(--spacing-lg);
+            border-radius: 4px;
+            border: 1px solid var(--color-charcoal);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .position-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background-color: var(--color-white);
+            transition: height 0.4s ease;
+        }
+
+        .position-card:hover::before {
+            height: 100%;
+        }
+
+        .position-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-white);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .position-number {
+            font-family: var(--font-accent);
+            font-size: 3rem;
+            font-weight: 700;
+            opacity: 0.1;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .position-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .position-title-en {
+            font-size: 0.9rem;
+            font-weight: 300;
+            opacity: 0.6;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .position-description {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .contact-form-section {
+            background-color: var(--color-dark-gray);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .form-label-en {
+            font-size: 0.75rem;
+            font-weight: 300;
+            opacity: 0.6;
+            margin-left: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--color-charcoal);
+            border: 1px solid var(--color-charcoal);
+            border-radius: 4px;
+            color: var(--color-white);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-white);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: var(--color-white);
+            color: var(--color-black);
+            border: none;
+            border-radius: 4px;
+            font-family: var(--font-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            background-color: var(--color-light-gray);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .form-submit:active {
+            transform: translateY(0);
+        }
+
+        @media screen and (max-width: 767px) {
+            .recruit-hero {
+                height: 50vh;
+                min-height: 300px;
+            }
+
+            .positions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo-text.png" alt="WA Co.,Ltd" class="logo-image">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html#vision">Vision</a></li>
+                <li><a href="index.html#brands">Brands</a></li>
+                <li><a href="index.html#business">Business</a></li>
+                <li><a href="index.html#company">Company</a></li>
+                <li><a href="recruit.html" class="nav-recruit">Recruit</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="メニュー">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="recruit-hero">
+        <div class="recruit-hero-content fade-in-up">
+            <h1>
+                <span class="title-main">Join Our Team</span>
+            </h1>
+            <p>
+                <span class="title-ja">共に新しい価値を創造する仲間を募集しています</span><br>
+                <span class="title-en">We're looking for talented individuals to create new values together</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Positions Section -->
+    <section class="positions-section section-padding">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">
+                    <span class="title-ja">募集職種</span>
+                    <span class="title-en">Open Positions</span>
+                </h2>
+            </div>
+
+            <div class="positions-grid">
+                <!-- Position 1: Director -->
+                <div class="position-card fade-in-up">
+                    <div class="position-number">01</div>
+                    <h3 class="position-title">ディレクター</h3>
+                    <p class="position-title-en">Director</p>
+                    <p class="position-description">
+                        ブランド戦略の立案から実行まで、プロジェクト全体をリードしていただきます。
+                        クリエイティブとビジネスの両面から価値を創造できる方を求めています。
+                    </p>
+                </div>
+
+                <!-- Position 2: Designer -->
+                <div class="position-card fade-in-up">
+                    <div class="position-number">02</div>
+                    <h3 class="position-title">デザイナー</h3>
+                    <p class="position-title-en">Designer</p>
+                    <p class="position-description">
+                        アパレルデザインからグラフィックデザインまで、幅広いクリエイティブワークに携わっていただきます。
+                        新しいトレンドを生み出す感性を持った方を歓迎します。
+                    </p>
+                </div>
+
+                <!-- Position 3: Production Management -->
+                <div class="position-card fade-in-up">
+                    <div class="position-number">03</div>
+                    <h3 class="position-title">生産管理</h3>
+                    <p class="position-title-en">Production Management</p>
+                    <p class="position-description">
+                        製品の企画から生産、納品までのプロセスを管理していただきます。
+                        品質とスピードの両立を実現できる方を求めています。
+                    </p>
+                </div>
+
+                <!-- Position 4: PR -->
+                <div class="position-card fade-in-up">
+                    <div class="position-number">04</div>
+                    <h3 class="position-title">PR</h3>
+                    <p class="position-title-en">Public Relations</p>
+                    <p class="position-description">
+                        ブランドの認知拡大とファンづくりを担当していただきます。
+                        SNSやメディアを活用した戦略的なPR活動ができる方を歓迎します。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-form-section section-padding">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2 class="section-title">
+                    <span class="title-ja">お問い合わせ</span>
+                    <span class="title-en">Contact Form</span>
+                </h2>
+            </div>
+
+            <div class="form-container fade-in-up">
+                <form id="recruit-form" action="#" method="post">
+                    <div class="form-group">
+                        <label class="form-label">
+                            お名前
+                            <span class="form-label-en">Name</span>
+                        </label>
+                        <input type="text" name="name" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            メールアドレス
+                            <span class="form-label-en">Email</span>
+                        </label>
+                        <input type="email" name="email" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            応募職種
+                            <span class="form-label-en">Position</span>
+                        </label>
+                        <input type="text" name="position" class="form-input" placeholder="例: デザイナー">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            メッセージ
+                            <span class="form-label-en">Message</span>
+                        </label>
+                        <textarea name="message" class="form-textarea" required></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">
+                        送信する / Submit
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo-text.png" alt="WA Co.,Ltd" class="footer-logo-image">
+                </div>
+                <nav class="footer-nav">
+                    <a href="index.html#vision">Vision</a>
+                    <a href="index.html#brands">Brands</a>
+                    <a href="index.html#business">Business</a>
+                    <a href="index.html#company">Company</a>
+                    <a href="recruit.html">Recruit</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 f plus Inc. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/scroll-effects.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

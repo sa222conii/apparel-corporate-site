@@ -1,0 +1,380 @@
+/* ===================================
+   Responsive Design
+   =================================== */
+
+/* Tablet (768px - 1023px) */
+@media screen and (max-width: 1023px) {
+    :root {
+        --section-padding: 6rem 1.5rem;
+    }
+
+    .nav-menu {
+        gap: 1.5rem;
+    }
+
+    .brands-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .business-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .company-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        text-align: center;
+    }
+
+    .footer-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Mobile (320px - 767px) */
+@media screen and (max-width: 767px) {
+    :root {
+        --section-padding: 4rem 1rem;
+        --spacing-lg: 2rem;
+        --spacing-xl: 3rem;
+        --spacing-xxl: 4rem;
+    }
+
+    /* Navigation */
+    .nav-container {
+        padding: 0 1rem;
+    }
+
+    .logo-text {
+        font-size: 1.2rem;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: rgba(0, 0, 0, 0.98);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 3rem 2rem;
+        gap: 2rem;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+
+    .nav-menu a {
+        font-size: 1.2rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    /* Hero Section */
+    .hero-section {
+        height: 100svh;
+    }
+
+    .title-main {
+        font-size: 2rem;
+    }
+
+    .title-sub {
+        font-size: 0.9rem;
+    }
+
+    .scroll-indicator {
+        bottom: 2rem;
+    }
+
+    /* Section Titles */
+    .title-ja {
+        font-size: 1.8rem;
+    }
+
+    .title-en {
+        font-size: 0.8rem;
+    }
+
+    /* Vision Section */
+    .vision-text-ja {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .vision-text-en {
+        font-size: 0.85rem;
+    }
+
+    /* Brands Section */
+    .brands-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .brand-card {
+        aspect-ratio: 3/4;
+    }
+
+    .brand-name {
+        font-size: 2rem;
+    }
+
+    .brand-description {
+        font-size: 0.9rem;
+    }
+
+    .brand-links {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .brand-link {
+        text-align: center;
+    }
+
+    /* Business Section */
+    .business-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .business-item {
+        padding: var(--spacing-md);
+    }
+
+    .business-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .business-title-ja {
+        font-size: 1.1rem;
+    }
+
+    .business-title-en {
+        font-size: 0.8rem;
+    }
+
+    /* Group Section */
+    .group-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Company Section */
+    .company-content {
+        grid-template-columns: 1fr;
+    }
+
+    .info-table th,
+    .info-table td {
+        padding: var(--spacing-sm) 0;
+        font-size: 0.9rem;
+    }
+
+    .info-table th {
+        width: 35%;
+    }
+
+    .map-placeholder {
+        min-height: 300px;
+    }
+
+    /* Contact Section */
+    .contact-title .title-ja {
+        font-size: 1.5rem;
+    }
+
+    .btn-contact {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    /* Footer */
+    .footer-content {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .footer-logo span {
+        font-size: 1.2rem;
+    }
+
+    .footer-nav {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-sm);
+    }
+
+    /* Container */
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Logo Animation */
+    .logo-animation-container {
+        width: 200px;
+        height: 200px;
+    }
+}
+
+/* Small Mobile (320px - 480px) */
+@media screen and (max-width: 480px) {
+    :root {
+        --section-padding: 3rem 1rem;
+    }
+
+    .hero-section {
+        height: 100svh;
+    }
+
+    .title-main {
+        font-size: 1.5rem;
+    }
+
+    .title-sub {
+        font-size: 0.8rem;
+    }
+
+    .vision-text-ja {
+        font-size: 1rem;
+    }
+
+    .vision-text-en {
+        font-size: 0.75rem;
+    }
+
+    .brand-name {
+        font-size: 1.5rem;
+    }
+
+    .business-item {
+        padding: var(--spacing-sm);
+    }
+
+    .btn-contact {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Large Desktop (1440px+) */
+@media screen and (min-width: 1440px) {
+    :root {
+        --container-max-width: 1400px;
+    }
+
+    .brands-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-xl);
+    }
+
+    .business-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-xl);
+    }
+}
+
+/* Landscape Mobile */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .hero-section {
+        height: 150vh;
+    }
+
+    .scroll-indicator {
+        bottom: 1rem;
+    }
+
+    .nav-menu {
+        padding: 2rem;
+        gap: 1rem;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .scroll-line {
+        animation: none;
+    }
+
+    .hero-image {
+        animation: none;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    :root {
+        --color-black: #000000;
+        --color-white: #ffffff;
+    }
+
+    .brand-overlay,
+    .hero-overlay {
+        background: rgba(0, 0, 0, 0.9);
+    }
+}
+
+/* Dark Mode (System Preference) */
+@media (prefers-color-scheme: dark) {
+    /* Already dark by default, but can add overrides if needed */
+}
+
+/* Print Styles */
+@media print {
+
+    .main-nav,
+    .scroll-indicator,
+    .logo-overlay,
+    .menu-toggle {
+        display: none;
+    }
+
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    .hero-section {
+        height: auto;
+        page-break-after: always;
+    }
+
+    section {
+        page-break-inside: avoid;
+    }
+}
